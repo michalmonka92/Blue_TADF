@@ -35,7 +35,6 @@ def load_my_data():
         if os.path.exists(output_name):
             os.remove(output_name)
         try:
-            # 
             gdown.download(url, output_name, quiet=False)
         except Exception as e:
             st.error(f"Błąd pobierania {output_name}: {e}")
@@ -60,7 +59,7 @@ df1, df2 = load_my_data()
 #%%---------------------------------------------------------------------------------------Title--------------------------------------------------------------------------------------------------------------------------------
 bg_color="#363636"
 
-col1, col2= st.columns([5, 5])
+col1, col2, col3= st.columns([5, 5, 5])
 
 with col1:
 
@@ -75,6 +74,22 @@ with col2:
     fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV', color_discrete_sequence=['red']).data[0])
 
     st.plotly_chart(fig, use_container_width=True)
+with col3:
+    T = 298
+
+    kB = 8.617333e-5  # eV/K
+
+    for df in [df1, df2]:
+        weights = np.exp(-df['DeltaE_eV'] / (kB * T))
+        df['Boltzmann'] = weights / weights.sum() * 100
+
+    fig_b = px.scatter(df1, x='D-A', y='Boltzmann',
+                       color_discrete_sequence=['blue'])
+    fig_b.add_trace(px.scatter(df2, x='D-A', y='Boltzmann',
+                               color_discrete_sequence=['red']).data[0])
+
+    st.plotly_chart(fig_b, use_container_width=True)
+    
 
 
 
