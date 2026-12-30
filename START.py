@@ -89,7 +89,7 @@ with col3:
 
 
     fig_b.add_trace(px.scatter(df2, x='D-A', y='Boltzmann', color_discrete_sequence=['red']).data[0])
-    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='Boltzmann',color_discrete_sequence=['blue']).data[0])
+    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='Boltzmann',color_discrete_sequence=['red']).data[0])
 
     st.plotly_chart(fig_b, use_container_width=True)
     
