@@ -66,7 +66,7 @@ with col2:
                     
                     # 4. Stylizacja
     fig2.update_traces(marker=dict(size=11, line=dict(width=1, color='white')))
-                    fig2.update_layout(
+    fig2.update_layout(
                                 xaxis=dict(
                                     showticklabels=False, # TO UKRYWA PODPISY (R1-L2-cośtam)
                                     showgrid=False,       # Opcjonalnie: ukrywa pionowe linie siatki
