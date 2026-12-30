@@ -95,27 +95,21 @@ with col3:
 
 
 
-   fig_s = px.scatter(df1, x='D-A', y='S1',
-                       color_discrete_sequence=['blue'])
-    fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S1',
-                            color_discrete_sequence=['blue']).data[0])
+fig_s = px.scatter(df1, x='D-A', y='S1',color_discrete_sequence=['blue'])
 
-    fig_s.add_trace(px.scatter(df1, x='D-A', y='S2',
-                               color_discrete_sequence=['cyan']).data[0])
-    fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S2',
-                            color_discrete_sequence=['cyan']).data[0])
+fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S1',color_discrete_sequence=['blue']).data[0])
 
-    fig_s.add_trace(px.scatter(df2, x='D-A', y='S1',
-                               color_discrete_sequence=['red']).data[0])
-    fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S1',
-                            color_discrete_sequence=['red']).data[0])
+fig_s.add_trace(px.scatter(df1, x='D-A', y='S2',color_discrete_sequence=['cyan']).data[0])
+fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S2',color_discrete_sequence=['cyan']).data[0])
 
-    fig_s.add_trace(px.scatter(df2, x='D-A', y='S2',
-                               color_discrete_sequence=['orange']).data[0])
-    fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S2',
-                            color_discrete_sequence=['orange']).data[0])
+fig_s.add_trace(px.scatter(df2, x='D-A', y='S1',color_discrete_sequence=['red']).data[0])
+fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S1',color_discrete_sequence=['red']).data[0])
 
-    st.plotly_chart(fig_s, use_container_width=True)
+fig_s.add_trace(px.scatter(df2, x='D-A', y='S2',color_discrete_sequence=['orange']).data[0])
+fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S2',color_discrete_sequence=['orange']).data[0])
+
+
+st.plotly_chart(fig_s, use_container_width=True)
 
 
 
