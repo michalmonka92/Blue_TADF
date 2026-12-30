@@ -96,8 +96,11 @@ with col3:
 
 
 fig_s = px.scatter(df1, x='D-A', y='S1',color_discrete_sequence=['blue'])
-
 fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S1',color_discrete_sequence=['blue']).data[0])
+fig_s.data[0].name = 'df1 S1'
+fig_s.data[0].showlegend = True
+
+
 
 fig_s.add_trace(px.scatter(df1, x='D-A', y='S2',color_discrete_sequence=['cyan']).data[0])
 fig_s.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='S2',color_discrete_sequence=['cyan']).data[0])
