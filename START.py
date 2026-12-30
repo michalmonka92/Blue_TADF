@@ -107,8 +107,10 @@ fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S1',color_discrete_s
 
 fig_s.add_trace(px.scatter(df2, x='D-A', y='S2',color_discrete_sequence=['orange']).data[0])
 fig_s.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='S2',color_discrete_sequence=['orange']).data[0])
-fig_s.add_trace(px.scatter(df1, x='D-A', y='S1',
-    color_discrete_sequence=['blue']).update_traces(name='df1 S1').data[0])
+
+fig_s.add_trace(px.scatter(df1, x='D-A', y='S1',color_discrete_sequence=['blue']).update_traces(name='df1 S1').data[0])
+
+fig_s.update_layout(legend_title_text='Excited states')
 
 st.plotly_chart(fig_s, use_container_width=True)
 
