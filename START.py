@@ -64,16 +64,15 @@ col1, col2= st.columns([5, 5])
 
 with col1:
 
-    st.dataframe(df1,height=100,use_container_width=True)
-    
-    st.dataframe(df2,height=100,use_container_width=True)
+    st.dataframe(df1,height=180,use_container_width=True)
+    st.dataframe(df2,height=180,use_container_width=True)
 
 with col2:
-    fig = px.scatter(df1, x='D-A', y='DeltaE_eV')
+    fig = px.scatter(df1, x='D-A', y='DeltaE_eV',color_discrete_sequence=['blue'])
     fig.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='DeltaE_eV',color_discrete_sequence=['blue']).data[0])
     
     fig.add_trace(px.scatter(df2, x='D-A', y='DeltaE_eV',color_discrete_sequence=['red']).data[0]   )
-    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
+    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV', color_discrete_sequence=['red']).data[0])
 
     st.plotly_chart(fig, use_container_width=True)
 
