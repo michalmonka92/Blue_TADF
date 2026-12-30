@@ -63,14 +63,21 @@ bg_color="#363636"
 col1, col2= st.columns([5, 5])
 
 with col1:
-    st.subheader("Baza danych")
-    st.dataframe(df1,height=590,use_container_width=True)
+
+    st.dataframe(df1,height=100,use_container_width=True)
+    
+    st.dataframe(df2,height=100,use_container_width=True)
 
 with col2:
     fig = px.scatter(df1, x='D-A', y='DeltaE_eV')
-    fig.add_trace(
-    px.line(df1.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
+    fig.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
+    
+    fig.add_trace(px.scatter(df2, x='D-A', y='DeltaE_eV').data[0]    )
+    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
 
     st.plotly_chart(fig, use_container_width=True)
+
+
+
                     
       
