@@ -25,6 +25,9 @@ def load_my_data():
     filename_0 = "VI01_DATAFRAME.pkl" 
     file_id0 = '1NU39ZpHxYzXCP9_9jym-h0QddAsgC6-t'
 
+    filename_1 = "1193_DATAFRAME.pkl" 
+    file_id1 = '1jKwsKK65tz4CTpRTDahI-M4cVY5y5_P7'
+
 
     def download_file(file_id, output_name):
         url = f'https://drive.google.com/uc?id={file_id}'
@@ -40,15 +43,19 @@ def load_my_data():
         
     with st.spinner('Synchronizacja z Google Drive...'):
         download_file(file_id0, filename_0)
+        download_file(file_id1, filename_1)
     try:
         data_0 = pd.read_pickle(filename_0)
-        return data_0
+        data_1 = pd.read_pickle(filename_1)
+        return data_0, data_1
+
+    
     except Exception as e:
         st.error(f"Błąd wczytywania pkl: {e}")
         return pd.DataFrame(), pd.DataFrame()
 
 # Wywołanie danych
-df= load_my_data()
+df1, df2 = load_my_data()
 
 #%%---------------------------------------------------------------------------------------Title--------------------------------------------------------------------------------------------------------------------------------
 bg_color="#363636"
@@ -57,14 +64,12 @@ col1, col2= st.columns([5, 5])
 
 with col1:
     st.subheader("Baza danych")
-    st.dataframe(df,height=590,use_container_width=True)
+    st.dataframe(df1,height=590,use_container_width=True)
 
 with col2:
-    fig = px.scatter(df, x='D-A', y='DeltaE_eV')
-
+    fig = px.scatter(df1, x='D-A', y='DeltaE_eV')
     fig.add_trace(
-    px.line(df.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0]
-)
+    px.line(df.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
 
     st.plotly_chart(fig, use_container_width=True)
                     
