@@ -59,11 +59,34 @@ with col1:
     st.dataframe(df,height=590,use_container_width=True)
 
 with col2:
-    idx = st.slider("Wybierz indeks związku do wizualizacji", 1, 13, 1)
-    mol=df["Mol"][idx]
-    m_2d = Chem.Mol(mol)
-    m_2d = Chem.RemoveHs(m_2d)
-    AllChem.Compute2DCoords(m_2d)
-    img = Draw.MolToImage(m_2d, size=(500, 1000))
-    img = img.rotate(90, expand=True)
-    st.image(img, use_container_width=True)
+
+    fig2 = px.scatter(
+                        df,
+                        x='D-A',
+                        y='DeltaE_eV')
+                    
+                    # 4. Stylizacja
+                    fig2.update_traces(marker=dict(size=11, line=dict(width=1, color='white')))
+                    fig2.update_layout(
+                                xaxis=dict(
+                                    showticklabels=False, # TO UKRYWA PODPISY (R1-L2-cośtam)
+                                    showgrid=False,       # Opcjonalnie: ukrywa pionowe linie siatki
+                                    title=None            # Ukrywa napis "ID Związku"
+                                ),
+                        yaxis=dict(
+                            showgrid=True,           # Włącza linie siatki
+                            gridcolor='white',      # Kolor linii siatki
+                            gridwidth=0.5,           # Grubość linii
+                            zerolinecolor='red',  # Linia zerowa też na pomarańczowo
+                            dtick=0.5                # Co ile ma być linia (np. co 0.5 eV)
+                        ),
+                                template='plotly_dark' if bg_color in ["#111111", "#000000", "#2D2D2D"] else 'plotly_white',
+                                plot_bgcolor=bg_color,
+                                paper_bgcolor=bg_color,
+                                margin=dict(l=60, r=10, t=30, b=10),
+                                height=300 # Możesz teraz zmniejszyć wysokość, bo nie ma napisów na dole
+                            )
+                
+                    
+                    # 5. Wyświetlenie
+                    st.plotly_chart(fig2, use_container_width=True)
