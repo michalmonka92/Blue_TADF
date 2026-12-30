@@ -60,33 +60,12 @@ with col1:
     st.dataframe(df,height=590,use_container_width=True)
 
 with col2:
-    fig2 = px.scatter(
-                        df,
-                        x='D-A',
-                        y='DeltaE_eV')
+    fig = px.scatter(df, x='D-A', y='DeltaE_eV')
+
+    fig.add_trace(
+    px.line(df.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0]
+)
+
+    st.plotly_chart(fig, use_container_width=True)
                     
-                    # 4. Stylizacja
-    fig2.update_traces(marker=dict(size=11, line=dict(width=1, color='white')))
-    fig2.update_layout(
-                                xaxis=dict(
-                                    showticklabels=False, # TO UKRYWA PODPISY (R1-L2-cośtam)
-                                    showgrid=False,       # Opcjonalnie: ukrywa pionowe linie siatki
-                                    title=None            # Ukrywa napis "ID Związku"
-                                ),
-                        yaxis=dict(
-                            showgrid=True,           # Włącza linie siatki
-                            gridcolor='white',      # Kolor linii siatki
-                            gridwidth=0.5,           # Grubość linii
-                            zerolinecolor='red',  # Linia zerowa też na pomarańczowo
-                            dtick=0.5                # Co ile ma być linia (np. co 0.5 eV)
-                        ),
-                                template='plotly_dark' if bg_color in ["#111111", "#000000", "#2D2D2D"] else 'plotly_white',
-                                plot_bgcolor=bg_color,
-                                paper_bgcolor=bg_color,
-                                margin=dict(l=60, r=10, t=30, b=10),
-                                height=300 # Możesz teraz zmniejszyć wysokość, bo nie ma napisów na dole
-                            )
-                
-                    
-                    # 5. Wyświetlenie
-    st.plotly_chart(fig2, use_container_width=True)
+      
