@@ -73,7 +73,7 @@ with col2:
     fig.add_trace(px.line(df1.sort_values('D-A'), x='D-A', y='DeltaE_eV',color_discrete_sequence=['blue']).data[0])
     
     fig.add_trace(px.scatter(df2, x='D-A', y='DeltaE_eV',color_discrete_sequence=['red']).data[0]   )
-    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
+    fig.add_trace(px.line(df2.sort_values('D-A'), x='D-A', y='DeltaE_eV',line=dict(color='red')).data[0])
 
     st.plotly_chart(fig, use_container_width=True)
 
