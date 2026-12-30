@@ -69,7 +69,7 @@ with col1:
 with col2:
     fig = px.scatter(df1, x='D-A', y='DeltaE_eV')
     fig.add_trace(
-    px.line(df.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
+    px.line(df1.sort_values('D-A'), x='D-A', y='DeltaE_eV').data[0])
 
     st.plotly_chart(fig, use_container_width=True)
                     
