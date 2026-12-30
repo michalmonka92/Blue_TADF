@@ -59,14 +59,13 @@ with col1:
     st.dataframe(df,height=590,use_container_width=True)
 
 with col2:
-
     fig2 = px.scatter(
                         df,
                         x='D-A',
                         y='DeltaE_eV')
                     
                     # 4. Stylizacja
-                    fig2.update_traces(marker=dict(size=11, line=dict(width=1, color='white')))
+    fig2.update_traces(marker=dict(size=11, line=dict(width=1, color='white')))
                     fig2.update_layout(
                                 xaxis=dict(
                                     showticklabels=False, # TO UKRYWA PODPISY (R1-L2-cośtam)
@@ -89,4 +88,4 @@ with col2:
                 
                     
                     # 5. Wyświetlenie
-                    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, use_container_width=True)
