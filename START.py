@@ -3,6 +3,8 @@ import pickle
 import pandas as pd
 import os
 import glob
+import matplotlib.pyplot as plt
+import seaborn as sns
 import numpy as np 
 import io
 import webbrowser
@@ -58,7 +60,7 @@ with col1:
 
 with col2:
     idx = st.slider("Wybierz indeks związku do wizualizacji", 1, 13, 1)
-    mol=df["mol"][idx]
+    mol=df["Mol"][idx]
     m_2d = Chem.Mol(mol)
     m_2d = Chem.RemoveHs(m_2d)
     AllChem.Compute2DCoords(m_2d)
